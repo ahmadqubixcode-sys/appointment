@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
     const userMailOptions = {
       from: process.env.EMAIL_FROM,
       to: formData.email,
+      ...(process.env.CC_EMAIL && { cc: process.env.CC_EMAIL }),
       subject: 'Appointment Confirmation - We Have Received Your Request',
       html: userEmailBody,
     };
